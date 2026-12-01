@@ -18,7 +18,8 @@ public class Banking {
         bf.withdraw("John", "001", 200);
         bf.checkBalance("John");
 
-        bf.getLoan("5");
+        bf.getLoan();
+        bf.getLoan();
         System.out.println(bf.loans);
 
     }
@@ -46,20 +47,20 @@ class Account
 class Triple
 {
     String loan;
-    String interestRate;
+    String id;
     String tenure;
 
-    Triple(String loan, String interestRate, String tenure) 
+    Triple(String loan, String id, String tenure) 
     {
         this.loan = loan;
-        this.interestRate = interestRate;
+        this.id = id;
         this.tenure = tenure;
     }
 
     //overloading java default toString call for objects
     @Override
     public String toString() {
-        return "(" + loan + ", " + interestRate + "," + tenure +")";
+        return "(" + loan + ", " + id + "," + tenure +")";
     }
 }
 
@@ -80,7 +81,6 @@ class Bank
         HashMap<String, ArrayList<Account>> accounts = new HashMap<>();
         HashMap<String, ArrayList<Triple>> loans = new HashMap<>();
 
-        //create account works - 27/11/26
         void createAccount( String id, String name, String accountType)
         {
             
@@ -137,6 +137,7 @@ class Bank
                     if (a.balance <= amount)
                     {
                         System.out.println("Insufficeient Balance");
+                        return;
                     }
                     a.balance-=amount;
                     System.out.println("Withdrawed: " + amount + "New balance: "+ a.balance);
@@ -170,9 +171,7 @@ class Bank
 
 
         //function to get loan
-        //function working 27-11-26
-        //need to add account id for loan details
-        void getLoan(String interestRate)
+        void getLoan()
         {
             System.out.println("Enter your name: ");
             Scanner scanner = new Scanner(System.in);
@@ -186,15 +185,37 @@ class Bank
             {
                 
                 ArrayList<Triple> loanDetails = new ArrayList<>();
-                loanDetails.add(new Triple(loan,interestRate,tenure));
-                loans.put(n,loanDetails);
+                System.out.println("which account do you want to take loan in: ");
+                System.out.println(accounts.get(n));
+                String ID = scanner.nextLine();
+                for (Account a:accounts.get(n))
+                {
+                    if (a.id.equals(ID))
+                    {
+                        loanDetails.add(new Triple(loan,a.id,tenure));
+                        loans.put(n,loanDetails);
 
+                    }
+
+                    
+
+                }
             }
 
             else if (accounts.containsKey(n) && loans.containsKey(n)) 
             {
-                Triple triple = new Triple(loan,interestRate,tenure);
-                loans.get(n).add(triple);
+                System.out.println("which account do you want to take loan in: ");
+                System.out.println(accounts.get(n));
+                String ID = scanner.nextLine();
+                for (Account a:accounts.get(n))
+                {
+                    
+                    if (a.id.equals(ID))
+                    {
+                        Triple triple = new Triple(loan,a.id,tenure);
+                        loans.get(n).add(triple);
+                    }
+                }
 
             }
 
