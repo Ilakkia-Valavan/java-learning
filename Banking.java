@@ -1,29 +1,111 @@
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Random;
 import java.util.Scanner;
 
-public class Banking {
-    public static void main(String[] args) {
+public class Banking 
+{
+    public static void main(String[] args) 
+    {
         Bank bank = new Bank();
         Bank.BankFunctions bf = bank.new BankFunctions();
 
-        bf.createAccount("001", "John", "Savings");
-        bf.createAccount("002", "John", "Current");
-        bf.createAccount("003", "Mary", "Savings");
+        //bf.createAccount("001", "John", "Savings");
+        //bf.createAccount("002", "John", "Current");
+        //bf.createAccount("003", "Mary", "Savings");
+        
+
+        System.out.println("Welcome to the Bank");
+        System.out.println("Do you have an account?(y/n)");
+        Scanner scanner = new Scanner(System.in);
+        String choice = scanner.nextLine();
+        if (choice.toLowerCase().equals("y"))
+        {
+            System.out.println("Enter name:");
+            String name = scanner.nextLine();
+            System.out.println("Enter account id: ");
+            String id = scanner.nextLine();
+            for (Account a:bf.accounts.get(name))
+            {
+                if (a.id.equals(id))
+                {
+                    System.out.println("Welcome "+ name + "!");
+                    System.out.println("What would you like to do today?");
+                    System.out.println("1. Deposit");
+                    System.out.println("2. Withdraw");
+                    System.out.println("3. Check Balance");
+                    System.out.println("4. Open loan");
+                    System.out.println("5. Exit");
+                    int c = scanner.nextInt();
+                    switch (c)
+                    {
+                        case 1 ->
+                        {
+                            System.out.print("Enter deposit amount: ");
+                            double depositAmount = scanner.nextDouble();
+                            bf.deposit(name, id, depositAmount);
+                            
+                        }
+                        case 2 ->
+                        {
+                            System.out.print("Enter withdrawal amount: ");
+                            double withdrawalAmount = scanner.nextDouble();
+                            bf.withdraw(name, id, withdrawalAmount);
+                            
+                        }
+                        case 3 -> bf.checkBalance(name);
+                        case 4 -> bf.getLoan();
+
+                        case 5 ->
+                        {
+                            
+                            System.out.println("Thank you for banking with us!");
+                            return;
+                        }
+                        default -> System.out.println("Invalid option. Please choose 1 to 4.");
+
+                    }
+                }
+            }
+
+
+        }
+
+        else if (choice.toLowerCase().equals("n"))
+        {
+            System.out.println("Enter name:");
+            String name = scanner.nextLine();
+            System.out.println("Enter Account Type (Savings, Current)");
+            String accountType = scanner.nextLine();
+            String id = RandomIdGenerator();
+            bf.createAccount(id,name,accountType);
+
+
+        }
+
+
+        //bf.deposit("John", "001", 1000);
+        //bf.deposit("John", "002", 500);
+        //bf.withdraw("John", "001", 200);
+        //bf.checkBalance("John");
+
+        //bf.getLoan();
+        //bf.getLoan();
         System.out.println(bf.accounts);
-
-
-        bf.deposit("John", "001", 1000);
-        bf.deposit("John", "002", 500);
-        bf.withdraw("John", "001", 200);
-        bf.checkBalance("John");
-
-        bf.getLoan();
-        bf.getLoan();
         System.out.println(bf.loans);
 
     }
+
+    static String RandomIdGenerator()
+    {
+        //using random to generate id for now
+        Random random = new Random();
+        return(String.valueOf(random.nextInt(90000) + 10000));
+
+
+    }
 }
+
 
 class Account
 {
@@ -66,14 +148,7 @@ class Triple
 
 class Bank
 {
-    //function to login
-    class Branch
-    {
-    }
-    class Country
-    {
 
-    }
     class BankFunctions
     {
         //function to create account
@@ -93,12 +168,13 @@ class Bank
             }
             else
             {
-                //array will contain id and acount type and account_id will be key
+
                 ArrayList<Account> details = new ArrayList<>();
                 details.add(new Account(id,accountType));
                 accounts.put(name,details);
 
             }
+            System.out.println("New account created");
             
         }
 
