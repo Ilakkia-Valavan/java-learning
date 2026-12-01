@@ -76,7 +76,6 @@ class Bank
     class BankFunctions
     {
         //function to create account
-        //account details stored in a valid collection framework (name, account_id, account type) - users can have multiple accounts
 
         HashMap<String, ArrayList<Account>> accounts = new HashMap<>();
         HashMap<String, ArrayList<Triple>> loans = new HashMap<>();
@@ -105,22 +104,74 @@ class Bank
 
         void deposit(String name, String accountId, double amount)
         {
+            if (!accounts.containsKey(name))
+            {
+                System.out.println("Customer not found");
+                return;
+            }
+            for (Account a:accounts.get(name))
+            {
+                if (a.id.equals(accountId))
+                {
+                    a.balance+=amount;
+                    System.out.println("Deposited: " + amount + "New balance: "+ a.balance);
+                    return;
+                }
+            }
+            System.out.println("Account not found");
+
 
         }
 
         void withdraw(String name, String accountId, double amount)
         {
+            if (!accounts.containsKey(name))
+            {
+                System.out.println("Customer not found");
+                return;
+            }
+            for (Account a:accounts.get(name))
+            {
+                if (a.id.equals(accountId))
+                {
+                    if (a.balance <= amount)
+                    {
+                        System.out.println("Insufficeient Balance");
+                    }
+                    a.balance-=amount;
+                    System.out.println("Withdrawed: " + amount + "New balance: "+ a.balance);
+                    return;
+                }
+            }
+            System.out.println("Account not found");
 
         }
 
         void checkBalance(String name)
         {
+            if (!accounts.containsKey(name))
+            {
+                System.out.println("Customer not found");
+                return;
+            }
+
+            System.out.println("Accounts of " + name);
+
+            for (Account acc : accounts.get(name))
+            {
+                System.out.println(
+                    "ID: " + acc.id +
+                    ", Type: " + acc.accountType +
+                    ", Balance: " + acc.balance
+                );
+            }
 
         }
 
 
-        //function to get loan - only if the user has an account with the bank - if user is valid to get loan then loan details stored in a valid collection framework (loan amount, interest rate, tenure)
+        //function to get loan
         //function working 27-11-26
+        //need to add account id for loan details
         void getLoan(String interestRate)
         {
             System.out.println("Enter your name: ");
