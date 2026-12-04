@@ -1,4 +1,4 @@
-package BankingApp.src.main.java.com.bank;
+package com.bank;
 import java.math.BigDecimal;
 
 public class Account {

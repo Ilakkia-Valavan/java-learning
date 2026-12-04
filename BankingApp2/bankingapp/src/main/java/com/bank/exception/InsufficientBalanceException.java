@@ -1,4 +1,5 @@
-package BankingApp.src.main.java.com.bank.exception;
+package com.bank.exception;
+
 
 
 public class InsufficientBalanceException extends RuntimeException {
@@ -7,3 +8,4 @@ public class InsufficientBalanceException extends RuntimeException {
         super(message);
     }
 }
+

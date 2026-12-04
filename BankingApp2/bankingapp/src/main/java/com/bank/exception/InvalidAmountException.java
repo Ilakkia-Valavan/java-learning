@@ -1,4 +1,5 @@
-package BankingApp.src.main.java.com.bank.exception;
+package com.bank.exception;
+
 
 public class InvalidAmountException extends RuntimeException {
 

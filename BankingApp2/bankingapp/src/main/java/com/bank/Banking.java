@@ -1,12 +1,13 @@
 //Banking.java
 
-package BankingApp.src.main.java.com.bank;
+package com.bank;
 
-import BankingApp.src.main.java.com.bank.exception.AccountNotFoundException;
-import BankingApp.src.main.java.com.bank.exception.InsufficientBalanceException;
-import BankingApp.src.main.java.com.bank.exception.InvalidAmountException;
 import java.math.BigDecimal;
 import java.util.Scanner;
+
+import com.bank.exception.AccountNotFoundException;
+import com.bank.exception.InsufficientBalanceException;
+import com.bank.exception.InvalidAmountException;
 
 public class Banking {
 
