@@ -1,7 +1,10 @@
+//Banking.java
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Random;
 import java.util.Scanner;
+
 
 public class Banking 
 {
