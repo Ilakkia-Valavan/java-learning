@@ -218,7 +218,7 @@ public class Banking {
             return;
         }
 
-        System.out.println("\n========== ALL ACCOUNTS ==========");
+        System.out.println("\n       ALL ACCOUNTS          ");
 
         for (Account account : bank.getAllAccounts()) {
             System.out.println(account);
